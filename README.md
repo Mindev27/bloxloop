@@ -17,15 +17,15 @@ Give your AI coding agent (**Antigravity, Claude Code, Cursor, Codex**) **eyes**
 
 ## Showcase (Generated & Visually Self-Corrected via `rvl`)
 
-| Roblox Cartoon Shop UI (`rvl ui`) | Stud-Style 3D Ronin Samurai (`rvl 3d`) |
+| Cartoon Shop UI (`rvl ui`) | Dark RPG Armory Loadout UI (`rvl ui`) |
 | :---: | :---: |
-| ![Star Shop UI](docs/assets/star_shop_ui.png) | ![Ronin Samurai 4-View](docs/assets/ronin_samurai_4view.png) |
-| *Pinevex JSON → PNG Preview + 4,048-line Luau* | *Headless Blender EEVEE 4-View (1.1s) + `.glb` (1,848 tris)* |
+| ![Star Shop UI](docs/assets/star_shop_ui.png) | ![RPG Armory UI](docs/assets/rpg_inventory_ui.png) |
+| *Pinevex JSON → PNG Preview + 4,048-line Luau* | *Pinevex JSON → PNG Preview + 1,533-line Luau* |
 
-| Stud-Style Star Creature (`rvl 3d`) |
-| :---: |
-| ![Star Creature 4-View](docs/assets/star_creature_4view.png) |
-| *Procedural Roblox stud shader + Neon eyes (428 tris)* |
+| Stud-Style Twin Railgun Turret (`rvl 3d`) | Mythic Crystal Treasure Chest (`rvl 3d`) |
+| :---: | :---: |
+| ![Plasma Turret 4-View](docs/assets/plasma_turret_4view.png) | ![Crystal Chest 4-View](docs/assets/crystal_chest_4view.png) |
+| *Headless Blender EEVEE 4-View (~1.2s) + `.glb`* | *Procedural stud wood, gold trim & neon gems (2,744 tris)* |
 
 ---
 
@@ -100,11 +100,18 @@ rvl ui out/general/star_shop_ui.json \
 Run a procedural Blender `bpy` script to render a 2×2 4-view turntable PNG + export `.glb`/`.fbx` + generate a triangle/stud-dimension JSON report:
 
 ```bash
-# Stud-style Ronin Samurai
+# Stud-style Twin Railgun Defense Turret
 rvl 3d \
-  --script examples/ronin_samurai.py \
+  --script examples/plasma_turret.py \
   --out-dir out \
-  --name ronin_samurai \
+  --name plasma_turret \
+  --export glb
+
+# Mythic Crystal Treasure Chest
+rvl 3d \
+  --script examples/crystal_chest.py \
+  --out-dir out \
+  --name crystal_chest \
   --export glb
 
 # Inspect an existing .glb / .fbx / .obj / .blend asset
@@ -140,10 +147,11 @@ Inside any `--script`, `rvl` injects the `rvl_blender` helper module:
 │   └── roblox-visual-loop/SKILL.md  # Agent skill instructions
 ├── examples/
 │   ├── starter_shop_ui.json         # Minimal Roblox shop UI tree
-│   ├── gen_general_shop_ui.py       # Full checkerboard cartoon Star Shop UI generator
-│   ├── star_creature.py             # Low-poly stud Star Creature (428 tris)
-│   ├── ronin_samurai.py             # Straw-hat Ronin Samurai (1,848 tris)
-│   └── void_golem_monster.py        # Void Crystal Golem boss monster
+│   ├── gen_general_shop_ui.py       # Checkerboard cartoon Star Shop UI generator
+│   ├── gen_rpg_inventory_ui.py      # Dark Sci-Fi / RPG Armory Loadout UI generator
+│   ├── plasma_turret.py             # Stud-style Twin Railgun Defense Turret
+│   ├── crystal_chest.py             # Mythic Crystal Treasure Chest prop
+│   └── star_creature.py             # Low-poly stud Star Creature
 └── docs/assets/                     # Showcase preview PNGs
 ```
 
