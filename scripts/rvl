@@ -1,8 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PINEVEX_PY="$ROOT_DIR/tools/pinevex-renderer/.venv/bin/python"
+# Resolve symlinks cleanly on both macOS and Linux
+SOURCE="${BASH_SOURCE[0]}"
+while [[ -L "$SOURCE" ]]; do
+  DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+ROOT_DIR="$(cd -P "$(dirname "$SOURCE")/.." && pwd)"
+
+PINEVEX_DIR="$ROOT_DIR/tools/pinevex-renderer"
+PINEVEX_PY="$PINEVEX_DIR/.venv/bin/python"
 BLENDER_BIN="${BLENDER_BIN:-/Applications/Blender.app/Contents/MacOS/Blender}"
 
 if [[ ! -x "$BLENDER_BIN" ]] && command -v blender >/dev/null 2>&1; then
@@ -11,12 +20,12 @@ fi
 
 usage() {
   cat <<EOF
-rvl — Roblox Visual-Loop CLI (Open-Source)
+rvl — Open-Source Visual Feedback Loop for Roblox AI Agents
 
 Usage:
   rvl ui <ui.json> [-o preview.png] [--luau out.luau] [--size 1280x720] [--transparent]
   rvl 3d --script <model.py> --out-dir <dir> [--name asset] [--tile-res 448] [--export glb|fbx|none]
-  rvl 3d --input <file.glb|.fbx|.blend> --out-dir <dir> [--name asset] [--tile-res 448] [--export none]
+  rvl 3d --input <file.glb|.fbx|.obj|.blend> --out-dir <dir> [--name asset] [--tile-res 448] [--export none]
 EOF
 }
 
@@ -33,7 +42,7 @@ case "$cmd" in
     ;;
   3d)
     if [[ ! -x "$BLENDER_BIN" ]]; then
-      echo "Error: Blender binary not found. Set BLENDER_BIN or install Blender.app." >&2
+      echo "Error: Blender binary not found. Set BLENDER_BIN or install Blender." >&2
       exit 1
     fi
     exec "$BLENDER_BIN" --background --python "$ROOT_DIR/scripts/blender_4view.py" -- "$@"

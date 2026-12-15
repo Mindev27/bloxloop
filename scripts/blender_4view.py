@@ -211,11 +211,11 @@ def setup_render_engine(tile_res: int) -> str:
 
 
 def setup_studio_lighting(center: Vector, radius: float) -> None:
-    d = max(radius * 2.8, 4.0)
+    d = max(radius * 2.6, 4.0)
     lights = [
-        ("KeyLight", "AREA", (d, -d, d * 1.1), 180.0 * (d / 5.0) ** 2, (1.0, 0.98, 0.94)),
-        ("FillLight", "AREA", (-d * 1.1, -d * 0.6, d * 0.6), 90.0 * (d / 5.0) ** 2, (0.85, 0.92, 1.0)),
-        ("RimLight", "AREA", (0.0, d * 1.2, d * 0.9), 110.0 * (d / 5.0) ** 2, (0.95, 0.95, 1.0)),
+        ("KeyLight", "AREA", (d * 0.9, -d * 1.1, d * 1.0), 340.0 * (d / 5.0) ** 2, (1.0, 0.98, 0.95)),
+        ("FillLight", "AREA", (-d * 1.1, -d * 0.8, d * 0.55), 170.0 * (d / 5.0) ** 2, (0.86, 0.93, 1.0)),
+        ("RimLight", "AREA", (0.0, d * 1.15, d * 0.95), 240.0 * (d / 5.0) ** 2, (0.95, 0.96, 1.0)),
     ]
     for name, ltype, offset, energy, color in lights:
         ldata = bpy.data.lights.new(name=name, type=ltype)
