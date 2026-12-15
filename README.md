@@ -61,7 +61,7 @@ Most AI coding agents write Roblox `ScreenGui` trees and Blender `bpy` scripts *
 ## Quick Install
 
 ```bash
-git clone https://github.com/<your-username>/bloxloop.git
+git clone https://github.com/Mindev27/bloxloop.git
 cd bloxloop
 chmod +x install.sh
 ./install.sh
