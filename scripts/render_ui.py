@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -36,6 +37,36 @@ def parse_size(raw: str) -> tuple[int, int]:
     return int(parts[0].strip()), int(parts[1].strip())
 
 
+def lint_ui_slop(node: dict, depth: int = 0, findings: list[str] | None = None) -> list[str]:
+    """Detect common AI-slop UI anti-patterns before shipping to Roblox Studio."""
+    if findings is None:
+        findings = []
+    name = str(node.get("name") or node.get("type") or "Node")
+    text = str(node.get("text") or "")
+
+    if text:
+        if "·" in text:
+            findings.append(f"[MIDDLE_DOT] {name}: contains '·' in '{text}'")
+        if re.search(r"\([^)]{8,}\)", text) or re.search(r"(해요|세요|어요|아요|니다)\b", text):
+            findings.append(f"[VERBOSE_COPY] {name}: sentence/parenthetical AI copy in '{text}'")
+        if any(ch in text for ch in ("🔒", "🔓", "❓", "⭐", "💎", "🔥")):
+            findings.append(f"[SYSTEM_EMOJI] {name}: avoid raw system emoji in '{text}'")
+
+    # Flag opaque black/near-black boxes nested inside cards/panels (depth >= 2)
+    bg = node.get("bg")
+    bg_t = float(node.get("bgTransparency", 0.0) or 0.0)
+    has_grad = bool(node.get("gradient"))
+    if depth >= 2 and isinstance(bg, (list, tuple)) and len(bg) >= 3 and not has_grad and bg_t < 0.25:
+        r, g, b = int(bg[0]), int(bg[1]), int(bg[2])
+        if max(r, g, b) <= 36 and not name.startswith("Chk_"):
+            findings.append(f"[DARK_BOX] {name}: opaque near-black box rgb({r},{g},{b}) inside panel — use tinted silhouette, bright pill, or outlined text instead")
+
+    for child in node.get("children") or []:
+        if isinstance(child, dict):
+            lint_ui_slop(child, depth + 1, findings)
+    return findings
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Render Roblox UI JSON to PNG preview + Luau script via Pinevex Renderer."
@@ -56,6 +87,9 @@ def main() -> int:
     parser.add_argument(
         "--bg", default="24,28,36", help="Background RGB when not transparent (default: 24,28,36)"
     )
+    parser.add_argument(
+        "--strict", action="store_true", help="Exit non-zero if AI-slop lint warnings are found"
+    )
     args = parser.parse_args()
 
     if not args.input_json.is_file():
@@ -64,6 +98,7 @@ def main() -> int:
 
     width, height = parse_size(args.size)
     raw_obj = json.loads(args.input_json.read_text(encoding="utf-8"))
+    slop_warnings = lint_ui_slop(raw_obj)
     obj = postprocess_pinevex_object(raw_obj)
 
     out_png = args.output or args.input_json.with_suffix(".png")
@@ -95,6 +130,13 @@ def main() -> int:
         luau_code = pinevex_to_luau(obj)
         args.luau.write_text(luau_code, encoding="utf-8")
         print(f"[rvl-ui] Luau saved: {args.luau} ({len(luau_code.splitlines())} lines)")
+
+    if slop_warnings:
+        print(f"[rvl-ui] AI-SLOP LINT WARNINGS ({len(slop_warnings)}):", file=sys.stderr)
+        for w in slop_warnings:
+            print(f"  - {w}", file=sys.stderr)
+        if args.strict:
+            return 2
 
     return 0
 

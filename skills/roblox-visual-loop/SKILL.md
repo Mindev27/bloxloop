@@ -30,10 +30,26 @@ or inventory layout.
    `FredokaOne` / `Montserrat` fonts, etc.).
    - Tip: When applying a `gradient` to a button, place the button text inside a
      child `TextLabel` so the gradient does not tint the text color.
-2. **Render PNG preview + Luau script**:
+2. **Render PNG preview + Luau script (with `--strict` AI-Slop linter)**:
    ```bash
-   rvl ui <ui.json> -o <preview.png> --luau <out.luau> --size 1280x720
+   rvl ui <ui.json> -o <preview.png> --luau <out.luau> --size 1280x720 --strict
    ```
+   **HARD BANS (enforced by `--strict` — fix all before shipping):**
+   - **No opaque black/dark boxes inside cards (`[DARK_BOX]`):** Never put counts
+     (`x3`), counters (`3/5`), or locked/unowned cards inside flat near-black
+     rectangles (`#000`–`#242424`).
+     - For counts (`x3`): use bold outlined text directly on the card or a
+       bright colored corner pill (gold/cyan/white), never a black rectangle.
+     - For locked/unowned cards: tint the card silhouette itself with low
+       brightness/opacity (`ImageColor3` dark tint) instead of slapping a black
+       box over it.
+   - **No raw system emojis (`[SYSTEM_EMOJI]`):** Never put `🔒`, `❓`, `⭐`
+     in text labels; use clean typography, shapes, or icon assets.
+   - **No AI-slop copy (`[MIDDLE_DOT]`, `[VERBOSE_COPY]`):** Never use middle
+     dots (`·`), parenthetical explanations (`(collect to unlock...)`), or
+     verbose sentences in UI labels. Keep labels short & numeric.
+   - **No text/element collisions:** Leave at least 6px breathing room between
+     item names and badges below them.
 3. **Visually inspect `<preview.png>`** using your image reading tool:
    - Check for clipped or overflowing text, overlapping frames, dark gradient
      multiplication, off-center anchor points, or mobile aspect crowding.
