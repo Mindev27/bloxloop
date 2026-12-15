@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PINEVEX_PY="$ROOT_DIR/tools/pinevex-renderer/.venv/bin/python"
+BLENDER_BIN="${BLENDER_BIN:-/Applications/Blender.app/Contents/MacOS/Blender}"
+
+if [[ ! -x "$BLENDER_BIN" ]] && command -v blender >/dev/null 2>&1; then
+  BLENDER_BIN="$(command -v blender)"
+fi
+
+usage() {
+  cat <<EOF
+rvl — Roblox Visual-Loop CLI (Open-Source)
+
+Usage:
+  rvl ui <ui.json> [-o preview.png] [--luau out.luau] [--size 1280x720] [--transparent]
+  rvl 3d --script <model.py> --out-dir <dir> [--name asset] [--tile-res 448] [--export glb|fbx|none]
+  rvl 3d --input <file.glb|.fbx|.blend> --out-dir <dir> [--name asset] [--tile-res 448] [--export none]
+EOF
+}
+
+cmd="${1:-}"
+shift || true
+
+case "$cmd" in
+  ui)
+    if [[ ! -x "$PINEVEX_PY" ]]; then
+      echo "Error: Pinevex venv not found at $PINEVEX_PY. Run ./install.sh first." >&2
+      exit 1
+    fi
+    exec "$PINEVEX_PY" "$ROOT_DIR/scripts/render_ui.py" "$@"
+    ;;
+  3d)
+    if [[ ! -x "$BLENDER_BIN" ]]; then
+      echo "Error: Blender binary not found. Set BLENDER_BIN or install Blender.app." >&2
+      exit 1
+    fi
+    exec "$BLENDER_BIN" --background --python "$ROOT_DIR/scripts/blender_4view.py" -- "$@"
+    ;;
+  -h|--help|"")
+    usage
+    exit 0
+    ;;
+  *)
+    echo "Unknown command: $cmd" >&2
+    usage >&2
+    exit 1
+    ;;
+esac

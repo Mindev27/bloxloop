@@ -1,0 +1,277 @@
+{
+  "type": "Frame",
+  "name": "ShopModal",
+  "size": [0.76, 0, 0.72, 0],
+  "position": [0.5, 0, 0.5, 0],
+  "anchor": [0.5, 0.5],
+  "bg": [28, 32, 48],
+  "corner": 0.05,
+  "strokes": [
+    {
+      "thickness": 5,
+      "color": [15, 18, 28],
+      "applyMode": "Border"
+    }
+  ],
+  "children": [
+    {
+      "type": "Frame",
+      "name": "HeaderBar",
+      "size": [1, 0, 0.16, 0],
+      "position": [0.5, 0, 0, 0],
+      "anchor": [0.5, 0],
+      "bg": [255, 198, 42],
+      "corner": 0.18,
+      "gradient": {
+        "rotation": 90,
+        "colors": [[0, "#ffe45e"], [1, "#ff9f1c"]],
+        "transparency": [[0, 0], [1, 0]]
+      },
+      "strokes": [
+        {
+          "thickness": 4,
+          "color": [110, 56, 0],
+          "applyMode": "Border"
+        }
+      ],
+      "children": [
+        {
+          "type": "TextLabel",
+          "name": "HeaderTitle",
+          "size": [0.72, 0, 0.72, 0],
+          "position": [0.5, 0, 0.5, 0],
+          "anchor": [0.5, 0.5],
+          "bgTransparency": 1,
+          "text": "SUPER STARTER PACK!",
+          "textColor": [255, 255, 255],
+          "textScaled": true,
+          "font": "FredokaOne",
+          "fontWeight": "Bold",
+          "strokes": [
+            {
+              "thickness": 4,
+              "color": [20, 20, 30]
+            }
+          ]
+        },
+        {
+          "type": "TextButton",
+          "name": "CloseButton",
+          "size": [0.09, 0, 0.72, 0],
+          "position": [0.94, 0, 0.5, 0],
+          "anchor": [0.5, 0.5],
+          "bg": [235, 64, 72],
+          "corner": 0.22,
+          "text": "X",
+          "textColor": [255, 255, 255],
+          "textScaled": true,
+          "font": "FredokaOne",
+          "fontWeight": "Bold",
+          "strokes": [
+            {
+              "thickness": 3,
+              "color": [95, 15, 20],
+              "applyMode": "Border"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Frame",
+      "name": "OfferBanner",
+      "size": [0.92, 0, 0.44, 0],
+      "position": [0.5, 0, 0.44, 0],
+      "anchor": [0.5, 0.5],
+      "bg": [46, 54, 82],
+      "corner": 0.06,
+      "strokes": [
+        {
+          "thickness": 4,
+          "color": [86, 102, 148],
+          "applyMode": "Border"
+        }
+      ],
+      "children": [
+        {
+          "type": "Frame",
+          "name": "Card1",
+          "size": [0.28, 0, 0.76, 0],
+          "position": [0.18, 0, 0.5, 0],
+          "anchor": [0.5, 0.5],
+          "bg": [62, 168, 255],
+          "corner": 0.12,
+          "strokes": [
+            {
+              "thickness": 3,
+              "color": [22, 68, 128],
+              "applyMode": "Border"
+            }
+          ],
+          "children": [
+            {
+              "type": "TextLabel",
+              "name": "Card1Title",
+              "size": [0.86, 0, 0.36, 0],
+              "position": [0.5, 0, 0.35, 0],
+              "anchor": [0.5, 0.5],
+              "bgTransparency": 1,
+              "text": "x3 BOOST",
+              "textColor": [255, 255, 255],
+              "textScaled": true,
+              "font": "Montserrat",
+              "fontWeight": "Heavy",
+              "strokes": [{"thickness": 2, "color": [15, 30, 60]}]
+            },
+            {
+              "type": "TextLabel",
+              "name": "Card1Sub",
+              "size": [0.84, 0, 0.24, 0],
+              "position": [0.5, 0, 0.72, 0],
+              "anchor": [0.5, 0.5],
+              "bgTransparency": 1,
+              "text": "2x Coins",
+              "textColor": [230, 245, 255],
+              "textScaled": true,
+              "font": "Montserrat",
+              "fontWeight": "Bold"
+            }
+          ]
+        },
+        {
+          "type": "Frame",
+          "name": "Card2",
+          "size": [0.28, 0, 0.76, 0],
+          "position": [0.5, 0, 0.5, 0],
+          "anchor": [0.5, 0.5],
+          "bg": [168, 92, 255],
+          "corner": 0.12,
+          "strokes": [
+            {
+              "thickness": 3,
+              "color": [68, 24, 120],
+              "applyMode": "Border"
+            }
+          ],
+          "children": [
+            {
+              "type": "TextLabel",
+              "name": "Card2Title",
+              "size": [0.86, 0, 0.36, 0],
+              "position": [0.5, 0, 0.35, 0],
+              "anchor": [0.5, 0.5],
+              "bgTransparency": 1,
+              "text": "MYTHIC PET",
+              "textColor": [255, 255, 255],
+              "textScaled": true,
+              "font": "Montserrat",
+              "fontWeight": "Heavy",
+              "strokes": [{"thickness": 2, "color": [40, 10, 70]}]
+            },
+            {
+              "type": "TextLabel",
+              "name": "Card2Sub",
+              "size": [0.84, 0, 0.24, 0],
+              "position": [0.5, 0, 0.72, 0],
+              "anchor": [0.5, 0.5],
+              "bgTransparency": 1,
+              "text": "Star Companion",
+              "textColor": [240, 230, 255],
+              "textScaled": true,
+              "font": "Montserrat",
+              "fontWeight": "Bold"
+            }
+          ]
+        },
+        {
+          "type": "Frame",
+          "name": "Card3",
+          "size": [0.28, 0, 0.76, 0],
+          "position": [0.82, 0, 0.5, 0],
+          "anchor": [0.5, 0.5],
+          "bg": [255, 174, 38],
+          "corner": 0.12,
+          "strokes": [
+            {
+              "thickness": 3,
+              "color": [128, 68, 0],
+              "applyMode": "Border"
+            }
+          ],
+          "children": [
+            {
+              "type": "TextLabel",
+              "name": "Card3Title",
+              "size": [0.86, 0, 0.36, 0],
+              "position": [0.5, 0, 0.35, 0],
+              "anchor": [0.5, 0.5],
+              "bgTransparency": 1,
+              "text": "200K COINS",
+              "textColor": [255, 255, 255],
+              "textScaled": true,
+              "font": "Montserrat",
+              "fontWeight": "Heavy",
+              "strokes": [{"thickness": 2, "color": [70, 35, 0]}]
+            },
+            {
+              "type": "TextLabel",
+              "name": "Card3Sub",
+              "size": [0.84, 0, 0.24, 0],
+              "position": [0.5, 0, 0.72, 0],
+              "anchor": [0.5, 0.5],
+              "bgTransparency": 1,
+              "text": "Instant Bonus",
+              "textColor": [255, 248, 225],
+              "textScaled": true,
+              "font": "Montserrat",
+              "fontWeight": "Bold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextButton",
+      "name": "BuyButton",
+      "size": [0.46, 0, 0.18, 0],
+      "position": [0.5, 0, 0.82, 0],
+      "anchor": [0.5, 0.5],
+      "bg": [52, 204, 102],
+      "corner": 0.22,
+      "text": "",
+      "gradient": {
+        "rotation": 90,
+        "colors": [[0, "#5cf28c"], [1, "#1ea352"]],
+        "transparency": [[0, 0], [1, 0]]
+      },
+      "strokes": [
+        {
+          "thickness": 4,
+          "color": [12, 78, 38],
+          "applyMode": "Border"
+        }
+      ],
+      "children": [
+        {
+          "type": "TextLabel",
+          "name": "BuyLabel",
+          "size": [0.88, 0, 0.72, 0],
+          "position": [0.5, 0, 0.5, 0],
+          "anchor": [0.5, 0.5],
+          "bgTransparency": 1,
+          "text": "BUY - 100 GEMS",
+          "textColor": [255, 255, 255],
+          "textScaled": true,
+          "font": "FredokaOne",
+          "fontWeight": "Bold",
+          "strokes": [
+            {
+              "thickness": 3,
+              "color": [12, 60, 28]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
